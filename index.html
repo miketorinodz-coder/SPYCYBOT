@@ -1,0 +1,912 @@
+<html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌶️ SPICYBOOT | نظام التوقع الذكي</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;family=Orbitron:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><style>:root{--swal2-outline: 0 0 0 3px rgba(100, 150, 200, 0.5);--swal2-container-padding: 0.625em;--swal2-backdrop: rgba(0, 0, 0, 0.4);--swal2-backdrop-transition: background-color 0.15s;--swal2-width: 32em;--swal2-padding: 0 0 1.25em;--swal2-border: none;--swal2-border-radius: 0.3125rem;--swal2-background: white;--swal2-color: #545454;--swal2-show-animation: swal2-show 0.3s;--swal2-hide-animation: swal2-hide 0.15s forwards;--swal2-icon-zoom: 1;--swal2-icon-animations: true;--swal2-title-padding: 0.8em 1em 0;--swal2-html-container-padding: 1em 1.6em 0.3em;--swal2-input-border: 1px solid #d9d9d9;--swal2-input-border-radius: 0.1875em;--swal2-input-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px transparent;--swal2-input-background: transparent;--swal2-input-transition: border-color 0.2s, box-shadow 0.2s;--swal2-input-hover-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px transparent;--swal2-input-focus-border: 1px solid #b4dbed;--swal2-input-focus-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px rgba(100, 150, 200, 0.5);--swal2-progress-step-background: #add8e6;--swal2-validation-message-background: #f0f0f0;--swal2-validation-message-color: #666;--swal2-footer-border-color: #eee;--swal2-footer-background: transparent;--swal2-footer-color: inherit;--swal2-timer-progress-bar-background: rgba(0, 0, 0, 0.3);--swal2-close-button-position: initial;--swal2-close-button-inset: auto;--swal2-close-button-font-size: 2.5em;--swal2-close-button-color: #ccc;--swal2-close-button-transition: color 0.2s, box-shadow 0.2s;--swal2-close-button-outline: initial;--swal2-close-button-box-shadow: inset 0 0 0 3px transparent;--swal2-close-button-focus-box-shadow: inset var(--swal2-outline);--swal2-close-button-hover-transform: none;--swal2-actions-justify-content: center;--swal2-actions-width: auto;--swal2-actions-margin: 1.25em auto 0;--swal2-actions-padding: 0;--swal2-actions-border-radius: 0;--swal2-actions-background: transparent;--swal2-action-button-transition: background-color 0.2s, box-shadow 0.2s;--swal2-action-button-hover: black 10%;--swal2-action-button-active: black 10%;--swal2-confirm-button-box-shadow: none;--swal2-confirm-button-border-radius: 0.25em;--swal2-confirm-button-background-color: #7066e0;--swal2-confirm-button-color: #fff;--swal2-deny-button-box-shadow: none;--swal2-deny-button-border-radius: 0.25em;--swal2-deny-button-background-color: #dc3741;--swal2-deny-button-color: #fff;--swal2-cancel-button-box-shadow: none;--swal2-cancel-button-border-radius: 0.25em;--swal2-cancel-button-background-color: #6e7881;--swal2-cancel-button-color: #fff;--swal2-toast-show-animation: swal2-toast-show 0.5s;--swal2-toast-hide-animation: swal2-toast-hide 0.1s forwards;--swal2-toast-border: none;--swal2-toast-box-shadow: 0 0 1px hsl(0deg 0% 0% / 0.075), 0 1px 2px hsl(0deg 0% 0% / 0.075), 1px 2px 4px hsl(0deg 0% 0% / 0.075), 1px 3px 8px hsl(0deg 0% 0% / 0.075), 2px 4px 16px hsl(0deg 0% 0% / 0.075)}[data-swal2-theme=dark]{--swal2-dark-theme-black: #19191a;--swal2-dark-theme-white: #e1e1e1;--swal2-background: var(--swal2-dark-theme-black);--swal2-color: var(--swal2-dark-theme-white);--swal2-footer-border-color: #555;--swal2-input-background: color-mix(in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10%);--swal2-validation-message-background: color-mix( in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10% );--swal2-validation-message-color: var(--swal2-dark-theme-white);--swal2-timer-progress-bar-background: rgba(255, 255, 255, 0.7)}@media(prefers-color-scheme: dark){[data-swal2-theme=auto]{--swal2-dark-theme-black: #19191a;--swal2-dark-theme-white: #e1e1e1;--swal2-background: var(--swal2-dark-theme-black);--swal2-color: var(--swal2-dark-theme-white);--swal2-footer-border-color: #555;--swal2-input-background: color-mix(in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10%);--swal2-validation-message-background: color-mix( in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10% );--swal2-validation-message-color: var(--swal2-dark-theme-white);--swal2-timer-progress-bar-background: rgba(255, 255, 255, 0.7)}}body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown){overflow:hidden}body.swal2-height-auto{height:auto !important}body.swal2-no-backdrop .swal2-container{background-color:rgba(0,0,0,0) !important;pointer-events:none}body.swal2-no-backdrop .swal2-container .swal2-popup{pointer-events:all}body.swal2-no-backdrop .swal2-container .swal2-modal{box-shadow:0 0 10px var(--swal2-backdrop)}body.swal2-toast-shown .swal2-container{box-sizing:border-box;width:360px;max-width:100%;background-color:rgba(0,0,0,0);pointer-events:none}body.swal2-toast-shown .swal2-container.swal2-top{inset:0 auto auto 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-top-end,body.swal2-toast-shown .swal2-container.swal2-top-right{inset:0 0 auto auto}body.swal2-toast-shown .swal2-container.swal2-top-start,body.swal2-toast-shown .swal2-container.swal2-top-left{inset:0 auto auto 0}body.swal2-toast-shown .swal2-container.swal2-center-start,body.swal2-toast-shown .swal2-container.swal2-center-left{inset:50% auto auto 0;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-center{inset:50% auto auto 50%;transform:translate(-50%, -50%)}body.swal2-toast-shown .swal2-container.swal2-center-end,body.swal2-toast-shown .swal2-container.swal2-center-right{inset:50% 0 auto auto;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-start,body.swal2-toast-shown .swal2-container.swal2-bottom-left{inset:auto auto 0 0}body.swal2-toast-shown .swal2-container.swal2-bottom{inset:auto auto 0 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-end,body.swal2-toast-shown .swal2-container.swal2-bottom-right{inset:auto 0 0 auto}@media print{body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown){overflow-y:scroll !important}body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown)>[aria-hidden=true]{display:none}body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown) .swal2-container{position:static !important}}div:where(.swal2-container){display:grid;position:fixed;z-index:1060;inset:0;box-sizing:border-box;grid-template-areas:"top-start     top            top-end" "center-start  center         center-end" "bottom-start  bottom-center  bottom-end";grid-template-rows:minmax(min-content, auto) minmax(min-content, auto) minmax(min-content, auto);height:100%;padding:var(--swal2-container-padding);overflow-x:hidden;transition:var(--swal2-backdrop-transition);-webkit-overflow-scrolling:touch}div:where(.swal2-container).swal2-backdrop-show,div:where(.swal2-container).swal2-noanimation{background:var(--swal2-backdrop)}div:where(.swal2-container).swal2-backdrop-hide{background:rgba(0,0,0,0) !important}div:where(.swal2-container).swal2-top-start,div:where(.swal2-container).swal2-center-start,div:where(.swal2-container).swal2-bottom-start{grid-template-columns:minmax(0, 1fr) auto auto}div:where(.swal2-container).swal2-top,div:where(.swal2-container).swal2-center,div:where(.swal2-container).swal2-bottom{grid-template-columns:auto minmax(0, 1fr) auto}div:where(.swal2-container).swal2-top-end,div:where(.swal2-container).swal2-center-end,div:where(.swal2-container).swal2-bottom-end{grid-template-columns:auto auto minmax(0, 1fr)}div:where(.swal2-container).swal2-top-start>.swal2-popup{align-self:start}div:where(.swal2-container).swal2-top>.swal2-popup{grid-column:2;place-self:start center}div:where(.swal2-container).swal2-top-end>.swal2-popup,div:where(.swal2-container).swal2-top-right>.swal2-popup{grid-column:3;place-self:start end}div:where(.swal2-container).swal2-center-start>.swal2-popup,div:where(.swal2-container).swal2-center-left>.swal2-popup{grid-row:2;align-self:center}div:where(.swal2-container).swal2-center>.swal2-popup{grid-column:2;grid-row:2;place-self:center center}div:where(.swal2-container).swal2-center-end>.swal2-popup,div:where(.swal2-container).swal2-center-right>.swal2-popup{grid-column:3;grid-row:2;place-self:center end}div:where(.swal2-container).swal2-bottom-start>.swal2-popup,div:where(.swal2-container).swal2-bottom-left>.swal2-popup{grid-column:1;grid-row:3;align-self:end}div:where(.swal2-container).swal2-bottom>.swal2-popup{grid-column:2;grid-row:3;place-self:end center}div:where(.swal2-container).swal2-bottom-end>.swal2-popup,div:where(.swal2-container).swal2-bottom-right>.swal2-popup{grid-column:3;grid-row:3;place-self:end end}div:where(.swal2-container).swal2-grow-row>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-column:1/4;width:100%}div:where(.swal2-container).swal2-grow-column>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-row:1/4;align-self:stretch}div:where(.swal2-container).swal2-no-transition{transition:none !important}div:where(.swal2-container)[popover]{width:auto;border:0}div:where(.swal2-container) div:where(.swal2-popup){display:none;position:relative;box-sizing:border-box;grid-template-columns:minmax(0, 100%);width:var(--swal2-width);max-width:100%;padding:var(--swal2-padding);border:var(--swal2-border);border-radius:var(--swal2-border-radius);background:var(--swal2-background);color:var(--swal2-color);font-family:inherit;font-size:1rem;container-name:swal2-popup}div:where(.swal2-container) div:where(.swal2-popup):focus{outline:none}div:where(.swal2-container) div:where(.swal2-popup).swal2-loading{overflow-y:hidden}div:where(.swal2-container) div:where(.swal2-popup).swal2-draggable{cursor:grab}div:where(.swal2-container) div:where(.swal2-popup).swal2-draggable div:where(.swal2-icon){cursor:grab}div:where(.swal2-container) div:where(.swal2-popup).swal2-dragging{cursor:grabbing}div:where(.swal2-container) div:where(.swal2-popup).swal2-dragging div:where(.swal2-icon){cursor:grabbing}div:where(.swal2-container) h2:where(.swal2-title){position:relative;max-width:100%;margin:0;padding:var(--swal2-title-padding);color:inherit;font-size:1.875em;font-weight:600;text-align:center;text-transform:none;overflow-wrap:break-word;cursor:initial}div:where(.swal2-container) div:where(.swal2-actions){display:flex;z-index:1;box-sizing:border-box;flex-wrap:wrap;align-items:center;justify-content:var(--swal2-actions-justify-content);width:var(--swal2-actions-width);margin:var(--swal2-actions-margin);padding:var(--swal2-actions-padding);border-radius:var(--swal2-actions-border-radius);background:var(--swal2-actions-background)}div:where(.swal2-container) div:where(.swal2-loader){display:none;align-items:center;justify-content:center;width:2.2em;height:2.2em;margin:0 1.875em;animation:swal2-rotate-loading 1.5s linear 0s infinite normal;border-width:.25em;border-style:solid;border-radius:100%;border-color:#2778c4 rgba(0,0,0,0) #2778c4 rgba(0,0,0,0)}div:where(.swal2-container) button:where(.swal2-styled){margin:.3125em;padding:.625em 1.1em;transition:var(--swal2-action-button-transition);border:none;box-shadow:0 0 0 3px rgba(0,0,0,0);font-weight:500}div:where(.swal2-container) button:where(.swal2-styled):not([disabled]){cursor:pointer}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm){border-radius:var(--swal2-confirm-button-border-radius);background:initial;background-color:var(--swal2-confirm-button-background-color);box-shadow:var(--swal2-confirm-button-box-shadow);color:var(--swal2-confirm-button-color);font-size:1em}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm):hover{background-color:color-mix(in srgb, var(--swal2-confirm-button-background-color), var(--swal2-action-button-hover))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm):active{background-color:color-mix(in srgb, var(--swal2-confirm-button-background-color), var(--swal2-action-button-active))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-deny){border-radius:var(--swal2-deny-button-border-radius);background:initial;background-color:var(--swal2-deny-button-background-color);box-shadow:var(--swal2-deny-button-box-shadow);color:var(--swal2-deny-button-color);font-size:1em}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-deny):hover{background-color:color-mix(in srgb, var(--swal2-deny-button-background-color), var(--swal2-action-button-hover))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-deny):active{background-color:color-mix(in srgb, var(--swal2-deny-button-background-color), var(--swal2-action-button-active))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel){border-radius:var(--swal2-cancel-button-border-radius);background:initial;background-color:var(--swal2-cancel-button-background-color);box-shadow:var(--swal2-cancel-button-box-shadow);color:var(--swal2-cancel-button-color);font-size:1em}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel):hover{background-color:color-mix(in srgb, var(--swal2-cancel-button-background-color), var(--swal2-action-button-hover))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel):active{background-color:color-mix(in srgb, var(--swal2-cancel-button-background-color), var(--swal2-action-button-active))}div:where(.swal2-container) button:where(.swal2-styled):focus-visible{outline:none;box-shadow:var(--swal2-action-button-focus-box-shadow)}div:where(.swal2-container) button:where(.swal2-styled)[disabled]:not(.swal2-loading){opacity:.4}div:where(.swal2-container) button:where(.swal2-styled)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-footer){margin:1em 0 0;padding:1em 1em 0;border-top:1px solid var(--swal2-footer-border-color);background:var(--swal2-footer-background);color:var(--swal2-footer-color);font-size:1em;text-align:center;cursor:initial}div:where(.swal2-container) .swal2-timer-progress-bar-container{position:absolute;right:0;bottom:0;left:0;grid-column:auto !important;overflow:hidden;border-bottom-right-radius:var(--swal2-border-radius);border-bottom-left-radius:var(--swal2-border-radius)}div:where(.swal2-container) div:where(.swal2-timer-progress-bar){width:100%;height:.25em;background:var(--swal2-timer-progress-bar-background)}div:where(.swal2-container) img:where(.swal2-image){max-width:100%;margin:2em auto 1em;cursor:initial}div:where(.swal2-container) button:where(.swal2-close){position:var(--swal2-close-button-position);inset:var(--swal2-close-button-inset);z-index:2;align-items:center;justify-content:center;width:1.2em;height:1.2em;margin-top:0;margin-right:0;margin-bottom:-1.2em;padding:0;overflow:hidden;transition:var(--swal2-close-button-transition);border:none;border-radius:var(--swal2-border-radius);outline:var(--swal2-close-button-outline);background:rgba(0,0,0,0);color:var(--swal2-close-button-color);font-family:monospace;font-size:var(--swal2-close-button-font-size);cursor:pointer;justify-self:end}div:where(.swal2-container) button:where(.swal2-close):hover{transform:var(--swal2-close-button-hover-transform);background:rgba(0,0,0,0);color:#f27474}div:where(.swal2-container) button:where(.swal2-close):focus-visible{outline:none;box-shadow:var(--swal2-close-button-focus-box-shadow)}div:where(.swal2-container) button:where(.swal2-close)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-html-container){z-index:1;justify-content:center;margin:0;padding:var(--swal2-html-container-padding);overflow:auto;color:inherit;font-size:1.125em;font-weight:normal;line-height:normal;text-align:center;overflow-wrap:break-word;word-break:break-word;cursor:initial}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea),div:where(.swal2-container) select:where(.swal2-select),div:where(.swal2-container) div:where(.swal2-radio),div:where(.swal2-container) label:where(.swal2-checkbox){margin:1em 2em 3px}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea){box-sizing:border-box;width:auto;transition:var(--swal2-input-transition);border:var(--swal2-input-border);border-radius:var(--swal2-input-border-radius);background:var(--swal2-input-background);box-shadow:var(--swal2-input-box-shadow);color:inherit;font-size:1.125em}div:where(.swal2-container) input:where(.swal2-input).swal2-inputerror,div:where(.swal2-container) input:where(.swal2-file).swal2-inputerror,div:where(.swal2-container) textarea:where(.swal2-textarea).swal2-inputerror{border-color:#f27474 !important;box-shadow:0 0 2px #f27474 !important}div:where(.swal2-container) input:where(.swal2-input):hover,div:where(.swal2-container) input:where(.swal2-file):hover,div:where(.swal2-container) textarea:where(.swal2-textarea):hover{box-shadow:var(--swal2-input-hover-box-shadow)}div:where(.swal2-container) input:where(.swal2-input):focus,div:where(.swal2-container) input:where(.swal2-file):focus,div:where(.swal2-container) textarea:where(.swal2-textarea):focus{border:var(--swal2-input-focus-border);outline:none;box-shadow:var(--swal2-input-focus-box-shadow)}div:where(.swal2-container) input:where(.swal2-input)::placeholder,div:where(.swal2-container) input:where(.swal2-file)::placeholder,div:where(.swal2-container) textarea:where(.swal2-textarea)::placeholder{color:#ccc}div:where(.swal2-container) .swal2-range{margin:1em 2em 3px;background:var(--swal2-background)}div:where(.swal2-container) .swal2-range input{width:80%}div:where(.swal2-container) .swal2-range output{width:20%;color:inherit;font-weight:600;text-align:center}div:where(.swal2-container) .swal2-range input,div:where(.swal2-container) .swal2-range output{height:2.625em;padding:0;font-size:1.125em;line-height:2.625em}div:where(.swal2-container) .swal2-input{height:2.625em;padding:0 .75em}div:where(.swal2-container) .swal2-file{width:75%;margin-right:auto;margin-left:auto;background:var(--swal2-input-background);font-size:1.125em}div:where(.swal2-container) .swal2-textarea{height:6.75em;padding:.75em}div:where(.swal2-container) .swal2-select{min-width:50%;max-width:100%;padding:.375em .625em;background:var(--swal2-input-background);color:inherit;font-size:1.125em}div:where(.swal2-container) .swal2-radio,div:where(.swal2-container) .swal2-checkbox{align-items:center;justify-content:center;background:var(--swal2-background);color:inherit}div:where(.swal2-container) .swal2-radio label,div:where(.swal2-container) .swal2-checkbox label{margin:0 .6em;font-size:1.125em}div:where(.swal2-container) .swal2-radio input,div:where(.swal2-container) .swal2-checkbox input{flex-shrink:0;margin:0 .4em}div:where(.swal2-container) label:where(.swal2-input-label){display:flex;justify-content:center;margin:1em auto 0}div:where(.swal2-container) div:where(.swal2-validation-message){align-items:center;justify-content:center;margin:1em 0 0;padding:.625em;overflow:hidden;background:var(--swal2-validation-message-background);color:var(--swal2-validation-message-color);font-size:1em;font-weight:300}div:where(.swal2-container) div:where(.swal2-validation-message)::before{content:"!";display:inline-block;width:1.5em;min-width:1.5em;height:1.5em;margin:0 .625em;border-radius:50%;background-color:#f27474;color:#fff;font-weight:600;line-height:1.5em;text-align:center}div:where(.swal2-container) .swal2-progress-steps{flex-wrap:wrap;align-items:center;max-width:100%;margin:1.25em auto;padding:0;background:rgba(0,0,0,0);font-weight:600}div:where(.swal2-container) .swal2-progress-steps li{display:inline-block;position:relative}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step{z-index:20;flex-shrink:0;width:2em;height:2em;border-radius:2em;background:#2778c4;color:#fff;line-height:2em;text-align:center}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step{background:#2778c4}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step{background:var(--swal2-progress-step-background);color:#fff}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step-line{background:var(--swal2-progress-step-background)}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step-line{z-index:10;flex-shrink:0;width:2.5em;height:.4em;margin:0 -1px;background:#2778c4}div:where(.swal2-icon){position:relative;box-sizing:content-box;justify-content:center;width:5em;height:5em;margin:2.5em auto .6em;zoom:var(--swal2-icon-zoom);border:.25em solid rgba(0,0,0,0);border-radius:50%;border-color:#000;font-family:inherit;line-height:5em;cursor:default;user-select:none}div:where(.swal2-icon) .swal2-icon-content{display:flex;align-items:center;font-size:3.75em}div:where(.swal2-icon).swal2-error{border-color:#f27474;color:#f27474}div:where(.swal2-icon).swal2-error .swal2-x-mark{position:relative;flex-grow:1}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line]{display:block;position:absolute;top:2.3125em;width:2.9375em;height:.3125em;border-radius:.125em;background-color:#f27474}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=left]{left:1.0625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=right]{right:1em;transform:rotate(-45deg)}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-error.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-error.swal2-icon-show .swal2-x-mark{animation:swal2-animate-error-x-mark .5s}}div:where(.swal2-icon).swal2-warning{border-color:#f8bb86;color:#f8bb86}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-warning.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-warning.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .5s}}div:where(.swal2-icon).swal2-info{border-color:#3fc3ee;color:#3fc3ee}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-info.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-info.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .8s}}div:where(.swal2-icon).swal2-question{border-color:#87adbd;color:#87adbd}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-question.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-question.swal2-icon-show .swal2-icon-content{animation:swal2-animate-question-mark .8s}}div:where(.swal2-icon).swal2-success{border-color:#a5dc86;color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line]{position:absolute;width:3.75em;height:7.5em;border-radius:50%}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.4375em;left:-2.0635em;transform:rotate(-45deg);transform-origin:3.75em 3.75em;border-radius:7.5em 0 0 7.5em}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.6875em;left:1.875em;transform:rotate(-45deg);transform-origin:0 3.75em;border-radius:0 7.5em 7.5em 0}div:where(.swal2-icon).swal2-success .swal2-success-ring{position:absolute;z-index:2;top:-0.25em;left:-0.25em;box-sizing:content-box;width:100%;height:100%;border:.25em solid rgba(165,220,134,.3);border-radius:50%}div:where(.swal2-icon).swal2-success .swal2-success-fix{position:absolute;z-index:1;top:.5em;left:1.625em;width:.4375em;height:5.625em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line]{display:block;position:absolute;z-index:2;height:.3125em;border-radius:.125em;background-color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=tip]{top:2.875em;left:.8125em;width:1.5625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=long]{top:2.375em;right:.5em;width:2.9375em;transform:rotate(-45deg)}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-animate-success-line-tip .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-animate-success-line-long .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-circular-line-right{animation:swal2-rotate-success-circular-line 4.25s ease-in}}[class^=swal2]{-webkit-tap-highlight-color:rgba(0,0,0,0)}.swal2-show{animation:var(--swal2-show-animation)}.swal2-hide{animation:var(--swal2-hide-animation)}.swal2-noanimation{transition:none}.swal2-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}.swal2-rtl .swal2-close{margin-right:initial;margin-left:0}.swal2-rtl .swal2-timer-progress-bar{right:0;left:auto}.swal2-toast{box-sizing:border-box;grid-column:1/4 !important;grid-row:1/4 !important;grid-template-columns:min-content auto min-content;padding:1em;overflow-y:hidden;border:var(--swal2-toast-border);background:var(--swal2-background);box-shadow:var(--swal2-toast-box-shadow);pointer-events:all}.swal2-toast>*{grid-column:2}.swal2-toast h2:where(.swal2-title){margin:.5em 1em;padding:0;font-size:1em;text-align:initial}.swal2-toast .swal2-loading{justify-content:center}.swal2-toast input:where(.swal2-input){height:2em;margin:.5em;font-size:1em}.swal2-toast .swal2-validation-message{font-size:1em}.swal2-toast div:where(.swal2-footer){margin:.5em 0 0;padding:.5em 0 0;font-size:.8em}.swal2-toast button:where(.swal2-close){grid-column:3/3;grid-row:1/99;align-self:center;width:.8em;height:.8em;margin:0;font-size:2em}.swal2-toast div:where(.swal2-html-container){margin:.5em 1em;padding:0;overflow:initial;font-size:1em;text-align:initial}.swal2-toast div:where(.swal2-html-container):empty{padding:0}.swal2-toast .swal2-loader{grid-column:1;grid-row:1/99;align-self:center;width:2em;height:2em;margin:.25em}.swal2-toast .swal2-icon{grid-column:1;grid-row:1/99;align-self:center;width:2em;min-width:2em;height:2em;margin:0 .5em 0 0}.swal2-toast .swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:1.8em;font-weight:bold}.swal2-toast .swal2-icon.swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line]{top:.875em;width:1.375em}.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:.3125em}.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:.3125em}.swal2-toast div:where(.swal2-actions){justify-content:flex-start;height:auto;margin:0;margin-top:.5em;padding:0 .5em}.swal2-toast button:where(.swal2-styled){margin:.25em .5em;padding:.4em .6em;font-size:1em}.swal2-toast .swal2-success{border-color:#a5dc86}.swal2-toast .swal2-success [class^=swal2-success-circular-line]{position:absolute;width:1.6em;height:3em;border-radius:50%}.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.8em;left:-0.5em;transform:rotate(-45deg);transform-origin:2em 2em;border-radius:4em 0 0 4em}.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.25em;left:.9375em;transform-origin:0 1.5em;border-radius:0 4em 4em 0}.swal2-toast .swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-toast .swal2-success .swal2-success-fix{top:0;left:.4375em;width:.4375em;height:2.6875em}.swal2-toast .swal2-success [class^=swal2-success-line]{height:.3125em}.swal2-toast .swal2-success [class^=swal2-success-line][class$=tip]{top:1.125em;left:.1875em;width:.75em}.swal2-toast .swal2-success [class^=swal2-success-line][class$=long]{top:.9375em;right:.1875em;width:1.375em}@container swal2-popup style(--swal2-icon-animations:true){.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-toast-animate-success-line-tip .75s}.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-toast-animate-success-line-long .75s}}.swal2-toast.swal2-show{animation:var(--swal2-toast-show-animation)}.swal2-toast.swal2-hide{animation:var(--swal2-toast-hide-animation)}@keyframes swal2-show{0%{transform:translate3d(0, -50px, 0) scale(0.9);opacity:0}100%{transform:translate3d(0, 0, 0) scale(1);opacity:1}}@keyframes swal2-hide{0%{transform:translate3d(0, 0, 0) scale(1);opacity:1}100%{transform:translate3d(0, -50px, 0) scale(0.9);opacity:0}}@keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-0.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(0.4);opacity:0}50%{margin-top:1.625em;transform:scale(0.4);opacity:0}80%{margin-top:-0.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0deg);opacity:1}}@keyframes swal2-rotate-loading{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes swal2-animate-question-mark{0%{transform:rotateY(-360deg)}100%{transform:rotateY(0)}}@keyframes swal2-animate-i-mark{0%{transform:rotateZ(45deg);opacity:0}25%{transform:rotateZ(-25deg);opacity:.4}50%{transform:rotateZ(15deg);opacity:.8}75%{transform:rotateZ(-5deg);opacity:1}100%{transform:rotateX(0);opacity:1}}@keyframes swal2-toast-show{0%{transform:translateY(-0.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(0.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0deg)}}@keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-0.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}</style>
+    
+    <style>
+        :root {
+            --spicy-red: #FF4757;
+            --spicy-orange: #FF6B35;
+            --spicy-yellow: #FFD700;
+            --spicy-dark: #1A1A2E;
+            --spicy-darker: #0F0F1E;
+            --spicy-light: #FFE8E8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0F0F1E 0%, #1A1A2E 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* خلفية متحركة */
+        .spicy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 71, 87, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+            animation: bg-pulse 10s ease-in-out infinite;
+        }
+        
+        @keyframes bg-pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* شبكة تقنية */
+        .spicy-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 71, 87, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 71, 87, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* كرت زجاجي */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        /* شريط الحالة العلوي */
+        .status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 71, 87, 0.2);
+            z-index: 100;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .status-item .value {
+            color: var(--spicy-red);
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--spicy-red), var(--spicy-orange));
+            box-shadow: 0 0 10px var(--spicy-red);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        /* الحاوية الرئيسية */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* الشعار */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .logo-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .logo-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--spicy-red), var(--spicy-orange), var(--spicy-yellow)) border-box;
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) padding-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: border-rotate 4s linear infinite;
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.5);
+        }
+        
+        @keyframes border-rotate {
+            from { background-position: 0% 50%; }
+            to { background-position: 100% 50%; }
+        }
+        
+        .logo-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255, 71, 87, 0.3) 0%, transparent 70%);
+            filter: blur(20px);
+            z-index: -1;
+            border-radius: 50%;
+        }
+        
+        /* العنوان */
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--spicy-red), var(--spicy-orange), var(--spicy-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 71, 87, 0.3);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .pepper-icon {
+            font-size: 2.5rem;
+            animation: pepper-spin 4s linear infinite;
+        }
+        
+        @keyframes pepper-spin {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .subtitle {
+            color: #FFE8E8;
+            font-size: 1.2rem;
+            max-width: 500px;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        /* كرت المعلومات */
+        .info-card {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.1), rgba(26, 26, 46, 0.8));
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--spicy-red);
+            box-shadow: 0 15px 40px rgba(255, 71, 87, 0.2);
+        }
+        
+        .info-text {
+            color: #FFE8E8;
+            font-size: 1.1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: var(--spicy-yellow);
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* نموذج الدخول */
+        .login-form {
+            background: rgba(26, 26, 46, 0.9);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(15px);
+            animation: form-appear 0.8s ease-out;
+        }
+        
+        @keyframes form-appear {
+            from { 
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .input-label {
+            display: block;
+            color: #FFE8E8;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding-right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--spicy-red);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.2),
+                0 0 0 3px rgba(255, 71, 87, 0.1);
+        }
+        
+        .input-field::placeholder {
+            color: #A0A0A0;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--spicy-red);
+            font-size: 1.2rem;
+        }
+        
+        /* زر الدخول */
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--spicy-red), var(--spicy-orange));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 
+                0 10px 30px rgba(255, 71, 87, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(255, 71, 87, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, var(--spicy-orange), var(--spicy-red));
+        }
+        
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn-spinner {
+            display: none;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* الأزرار الإضافية */
+        .extra-buttons {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .extra-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 12px;
+            color: var(--spicy-orange);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .extra-btn:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--spicy-orange);
+            transform: translateY(-2px);
+            color: #FF9A3C;
+        }
+        
+        /* شريط التقدم */
+        .progress-container {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--spicy-red), var(--spicy-orange), var(--spicy-yellow));
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: progress-shine 2s infinite;
+        }
+        
+        @keyframes progress-shine {
+            to { left: 100%; }
+        }
+        
+        /* جسيمات متحركة */
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: var(--spicy-red);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            animation: particle-float 20s linear infinite;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100vw);
+                opacity: 0;
+            }
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .login-form {
+                padding: 25px 20px;
+                margin: 0 15px;
+            }
+            
+            .logo-img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .status-bar {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .logo-img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .login-btn, .extra-btn {
+                padding: 14px;
+            }
+            
+            .input-field {
+                padding: 14px 20px 14px 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="spicy-bg"></div>
+    <div class="spicy-grid"></div>
+    
+    <!-- شريط الحالة العلوي -->
+    <div class="status-bar glass-card">
+        <div class="status-item">
+            <div class="live-dot"></div>
+            <span>مستخدمون نشطون:</span>
+            <span class="value" id="onlineCount">1,847</span>
+        </div>
+        <div class="status-item">
+            <i class="fas fa-bolt" style="color: var(--spicy-yellow);"></i>
+            <span>دقة النظام:</span>
+            
+        </div>
+        <div class="status-item">
+            <i class="fas fa-code"></i>
+            <span>الإصدار:</span>
+            <span class="value">v5.0.0</span>
+        </div>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="main-container">
+        <!-- الشعار والعنوان -->
+        <div class="logo-section">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <img src="https://i.ibb.co/vC3mrVPv/photo-5911185338443435183-y.jpg" alt="SPICYBOOT Logo" class="logo-img">
+            </div>
+            
+            <h1 class="main-title">
+                <span class="pepper-icon">🌶️</span>
+                SPICYBOOT
+                <span class="pepper-icon">🌶️</span>
+            </h1>
+            
+            <p class="subtitle"></p>
+        </div>
+        
+        <!-- كرت المعلومات -->
+        <div class="info-card">
+            <p class="info-text">
+                نظام <span class="highlight">@spicyboot</span> - التحليل الذكي للنتائج بدقة تصل إلى 
+                <span class="highlight">100%</span>
+            </p>
+        </div>
+        
+        <!-- نموذج الدخول -->
+        <div class="login-form glass-card">
+            <form id="loginForm" onsubmit="return false;">
+                <!-- حقل ID -->
+                <div class="input-group">
+                    <label class="input-label" for="userId">
+                        <i class="fas fa-user-secret"></i>
+                        معرف الحساب
+                    </label>
+                    <input type="text" id="userId" class="input-field" placeholder="أدخل المعرف الخاص بك" maxlength="15" dir="ltr" required="" autocomplete="username">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+                
+                <!-- حقل الكود -->
+                <div class="input-group">
+                    <label class="input-label" for="activationCode">
+                        <i class="fas fa-key"></i>
+                        كود التفعيل
+                    </label>
+                    <input type="password" id="activationCode" class="input-field" placeholder="أدخل كود التفعيل" dir="ltr" required="" autocomplete="current-password">
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+                
+                <!-- زر الدخول -->
+                <button type="submit" class="login-btn" id="loginBtn" onclick="spicyLogin()">
+                    <div class="btn-content">
+                        <span id="btnText">🚀 تسجيل الدخول</span>
+                        <i class="fas fa-spinner btn-spinner" id="btnSpinner"></i>
+                    </div>
+                </button>
+            </form>
+            
+            <!-- الأزرار الإضافية -->
+            <div class="extra-buttons">
+                <a href="https://t.me/spicyboot" target="_blank" class="extra-btn">
+                    <i class="fab fa-telegram"></i>
+                    <span>الدعم الفني على تيليجرام</span>
+                </a>
+                
+                <a href="#" class="extra-btn" onclick="showTutorial()">
+                    <i class="fas fa-play-circle"></i>
+                    <span>فيديو شرح النظام</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- شريط التقدم -->
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+    
+    <!-- الجسيمات المتحركة -->
+    <div id="particlesContainer"><div class="particle" style="width: 1.36732px; height: 1.36732px; left: 8.22354vw; top: 36.9871vh; background: rgb(255, 71, 87); animation-duration: 29.6457s; animation-delay: 1.00981s; opacity: 0.382058;"></div><div class="particle" style="width: 1.43546px; height: 1.43546px; left: 26.4159vw; top: 86.6959vh; background: rgb(255, 107, 53); animation-duration: 18.4747s; animation-delay: 12.5347s; opacity: 0.610538;"></div><div class="particle" style="width: 1.94131px; height: 1.94131px; left: 84.102vw; top: 86.7948vh; background: rgb(255, 215, 0); animation-duration: 28.1673s; animation-delay: 13.3923s; opacity: 0.533494;"></div><div class="particle" style="width: 2.33561px; height: 2.33561px; left: 17.924vw; top: 78.4375vh; background: rgb(255, 71, 87); animation-duration: 15.8466s; animation-delay: 16.3963s; opacity: 0.685857;"></div><div class="particle" style="width: 1.00859px; height: 1.00859px; left: 54.1718vw; top: 29.0672vh; background: rgb(255, 107, 53); animation-duration: 16.3388s; animation-delay: 19.3466s; opacity: 0.536886;"></div><div class="particle" style="width: 2.39161px; height: 2.39161px; left: 97.5471vw; top: 25.0498vh; background: rgb(255, 215, 0); animation-duration: 22.1185s; animation-delay: 13.1465s; opacity: 0.362771;"></div><div class="particle" style="width: 1.64323px; height: 1.64323px; left: 79.1971vw; top: 98.2393vh; background: rgb(255, 71, 87); animation-duration: 23.0853s; animation-delay: 1.64002s; opacity: 0.310669;"></div><div class="particle" style="width: 2.44915px; height: 2.44915px; left: 83.7071vw; top: 51.6171vh; background: rgb(255, 107, 53); animation-duration: 20.3497s; animation-delay: 17.6932s; opacity: 0.650019;"></div><div class="particle" style="width: 1.30825px; height: 1.30825px; left: 77.1655vw; top: 4.9598vh; background: rgb(255, 215, 0); animation-duration: 19.0449s; animation-delay: 15.7969s; opacity: 0.442049;"></div><div class="particle" style="width: 1.34235px; height: 1.34235px; left: 46.06vw; top: 29.6732vh; background: rgb(255, 71, 87); animation-duration: 20.9457s; animation-delay: 15.6905s; opacity: 0.695532;"></div><div class="particle" style="width: 2.34606px; height: 2.34606px; left: 84.3072vw; top: 9.37309vh; background: rgb(255, 107, 53); animation-duration: 24.2026s; animation-delay: 0.127886s; opacity: 0.67743;"></div><div class="particle" style="width: 1.5868px; height: 1.5868px; left: 61.3666vw; top: 85.3435vh; background: rgb(255, 215, 0); animation-duration: 18.9583s; animation-delay: 10.4724s; opacity: 0.375303;"></div><div class="particle" style="width: 2.90585px; height: 2.90585px; left: 22.5593vw; top: 78.6672vh; background: rgb(255, 71, 87); animation-duration: 24.4558s; animation-delay: 11.9469s; opacity: 0.285411;"></div><div class="particle" style="width: 1.00115px; height: 1.00115px; left: 88.8482vw; top: 44.9077vh; background: rgb(255, 107, 53); animation-duration: 25.0766s; animation-delay: 3.93514s; opacity: 0.379125;"></div><div class="particle" style="width: 2.47228px; height: 2.47228px; left: 57.3415vw; top: 49.3975vh; background: rgb(255, 215, 0); animation-duration: 19.2242s; animation-delay: 0.877429s; opacity: 0.539366;"></div><div class="particle" style="width: 2.71707px; height: 2.71707px; left: 55.3289vw; top: 19.2942vh; background: rgb(255, 71, 87); animation-duration: 15.513s; animation-delay: 18.0907s; opacity: 0.747827;"></div><div class="particle" style="width: 2.16759px; height: 2.16759px; left: 3.74935vw; top: 97.2194vh; background: rgb(255, 107, 53); animation-duration: 21.2781s; animation-delay: 11.9889s; opacity: 0.469954;"></div><div class="particle" style="width: 2.06492px; height: 2.06492px; left: 6.40224vw; top: 99.1029vh; background: rgb(255, 215, 0); animation-duration: 27.2997s; animation-delay: 7.5829s; opacity: 0.623279;"></div><div class="particle" style="width: 2.39969px; height: 2.39969px; left: 63.689vw; top: 1.19047vh; background: rgb(255, 71, 87); animation-duration: 21.4242s; animation-delay: 8.72074s; opacity: 0.307716;"></div><div class="particle" style="width: 2.32032px; height: 2.32032px; left: 24.6271vw; top: 22.6141vh; background: rgb(255, 107, 53); animation-duration: 22.6065s; animation-delay: 5.31889s; opacity: 0.587548;"></div><div class="particle" style="width: 2.45079px; height: 2.45079px; left: 64.8268vw; top: 88.9699vh; background: rgb(255, 215, 0); animation-duration: 18.3612s; animation-delay: 11.3142s; opacity: 0.49201;"></div><div class="particle" style="width: 1.09261px; height: 1.09261px; left: 62.2928vw; top: 37.5131vh; background: rgb(255, 71, 87); animation-duration: 22.5946s; animation-delay: 19.6504s; opacity: 0.354042;"></div><div class="particle" style="width: 1.30203px; height: 1.30203px; left: 29.1582vw; top: 86.5654vh; background: rgb(255, 107, 53); animation-duration: 28.1576s; animation-delay: 18.6187s; opacity: 0.789941;"></div><div class="particle" style="width: 1.75463px; height: 1.75463px; left: 83.9827vw; top: 34.1927vh; background: rgb(255, 215, 0); animation-duration: 28.5891s; animation-delay: 8.70455s; opacity: 0.325343;"></div><div class="particle" style="width: 2.13554px; height: 2.13554px; left: 66.2475vw; top: 92.1554vh; background: rgb(255, 71, 87); animation-duration: 18.7078s; animation-delay: 3.26679s; opacity: 0.705038;"></div><div class="particle" style="width: 1.72463px; height: 1.72463px; left: 0.309176vw; top: 25.8401vh; background: rgb(255, 107, 53); animation-duration: 16.5475s; animation-delay: 3.56488s; opacity: 0.308493;"></div><div class="particle" style="width: 2.56375px; height: 2.56375px; left: 33.1946vw; top: 8.97203vh; background: rgb(255, 215, 0); animation-duration: 15.2689s; animation-delay: 7.83009s; opacity: 0.277478;"></div><div class="particle" style="width: 1.00564px; height: 1.00564px; left: 76.5658vw; top: 23.6672vh; background: rgb(255, 71, 87); animation-duration: 29.3952s; animation-delay: 18.4549s; opacity: 0.588975;"></div><div class="particle" style="width: 2.13001px; height: 2.13001px; left: 52.701vw; top: 49.2828vh; background: rgb(255, 107, 53); animation-duration: 26.035s; animation-delay: 15.3007s; opacity: 0.37125;"></div><div class="particle" style="width: 2.56357px; height: 2.56357px; left: 83.4293vw; top: 13.4128vh; background: rgb(255, 215, 0); animation-duration: 16.9199s; animation-delay: 17.0853s; opacity: 0.337877;"></div><div class="particle" style="width: 2.70907px; height: 2.70907px; left: 21.3006vw; top: 3.30958vh; background: rgb(255, 71, 87); animation-duration: 29.8533s; animation-delay: 7.92864s; opacity: 0.590903;"></div><div class="particle" style="width: 2.49147px; height: 2.49147px; left: 51.9541vw; top: 81.7098vh; background: rgb(255, 107, 53); animation-duration: 20.7081s; animation-delay: 11.0967s; opacity: 0.711347;"></div><div class="particle" style="width: 2.58907px; height: 2.58907px; left: 88.4061vw; top: 70.6541vh; background: rgb(255, 215, 0); animation-duration: 18.2633s; animation-delay: 15.5516s; opacity: 0.585285;"></div><div class="particle" style="width: 2.91432px; height: 2.91432px; left: 95.1047vw; top: 60.2819vh; background: rgb(255, 71, 87); animation-duration: 21.9415s; animation-delay: 18.5341s; opacity: 0.488952;"></div><div class="particle" style="width: 1.84251px; height: 1.84251px; left: 69.1164vw; top: 19.8595vh; background: rgb(255, 107, 53); animation-duration: 22.5428s; animation-delay: 2.86054s; opacity: 0.280207;"></div><div class="particle" style="width: 1.39227px; height: 1.39227px; left: 96.3208vw; top: 28.0797vh; background: rgb(255, 215, 0); animation-duration: 28.2759s; animation-delay: 11.3281s; opacity: 0.226917;"></div><div class="particle" style="width: 2.60474px; height: 2.60474px; left: 0.316999vw; top: 21.0841vh; background: rgb(255, 71, 87); animation-duration: 17.1736s; animation-delay: 18.364s; opacity: 0.542598;"></div><div class="particle" style="width: 2.9191px; height: 2.9191px; left: 77.1297vw; top: 46.8833vh; background: rgb(255, 107, 53); animation-duration: 23.1147s; animation-delay: 15.626s; opacity: 0.262824;"></div><div class="particle" style="width: 2.02211px; height: 2.02211px; left: 80.2579vw; top: 96.9642vh; background: rgb(255, 215, 0); animation-duration: 28.2826s; animation-delay: 8.17s; opacity: 0.333862;"></div><div class="particle" style="width: 2.98025px; height: 2.98025px; left: 8.2424vw; top: 30.79vh; background: rgb(255, 71, 87); animation-duration: 16.8109s; animation-delay: 14.5682s; opacity: 0.294344;"></div><div class="particle" style="width: 1.79734px; height: 1.79734px; left: 41.7746vw; top: 13.2113vh; background: rgb(255, 107, 53); animation-duration: 24.0975s; animation-delay: 8.42261s; opacity: 0.788435;"></div><div class="particle" style="width: 1.12133px; height: 1.12133px; left: 75.5367vw; top: 55.5584vh; background: rgb(255, 215, 0); animation-duration: 27.5155s; animation-delay: 1.76729s; opacity: 0.420754;"></div><div class="particle" style="width: 2.54515px; height: 2.54515px; left: 79.8046vw; top: 59.9361vh; background: rgb(255, 71, 87); animation-duration: 17.2656s; animation-delay: 1.78475s; opacity: 0.428423;"></div><div class="particle" style="width: 1.66134px; height: 1.66134px; left: 93.634vw; top: 52.1928vh; background: rgb(255, 107, 53); animation-duration: 27.3162s; animation-delay: 13.6805s; opacity: 0.591378;"></div><div class="particle" style="width: 1.37947px; height: 1.37947px; left: 99.2819vw; top: 15.7536vh; background: rgb(255, 215, 0); animation-duration: 29.2718s; animation-delay: 2.34089s; opacity: 0.736811;"></div><div class="particle" style="width: 1.7359px; height: 1.7359px; left: 23.9962vw; top: 20.7054vh; background: rgb(255, 71, 87); animation-duration: 16.4591s; animation-delay: 4.74119s; opacity: 0.332242;"></div><div class="particle" style="width: 2.46441px; height: 2.46441px; left: 66.0172vw; top: 72.0257vh; background: rgb(255, 107, 53); animation-duration: 20.1613s; animation-delay: 17.2092s; opacity: 0.396578;"></div><div class="particle" style="width: 2.09338px; height: 2.09338px; left: 2.9582vw; top: 2.54683vh; background: rgb(255, 215, 0); animation-duration: 17.2583s; animation-delay: 0.0600556s; opacity: 0.57436;"></div><div class="particle" style="width: 2.26073px; height: 2.26073px; left: 44.3659vw; top: 39.9557vh; background: rgb(255, 71, 87); animation-duration: 24.3569s; animation-delay: 1.55702s; opacity: 0.570143;"></div><div class="particle" style="width: 1.5108px; height: 1.5108px; left: 30.5656vw; top: 44.7771vh; background: rgb(255, 107, 53); animation-duration: 25.2412s; animation-delay: 0.679099s; opacity: 0.32885;"></div><div class="particle" style="width: 2.06433px; height: 2.06433px; left: 51.5938vw; top: 28.1056vh; background: rgb(255, 215, 0); animation-duration: 23.2041s; animation-delay: 10.3309s; opacity: 0.338091;"></div><div class="particle" style="width: 1.20764px; height: 1.20764px; left: 25.592vw; top: 36.2951vh; background: rgb(255, 71, 87); animation-duration: 15.9502s; animation-delay: 1.49952s; opacity: 0.477716;"></div><div class="particle" style="width: 1.33666px; height: 1.33666px; left: 10.4339vw; top: 69.3607vh; background: rgb(255, 107, 53); animation-duration: 26.9949s; animation-delay: 3.75181s; opacity: 0.431296;"></div><div class="particle" style="width: 1.84384px; height: 1.84384px; left: 51.1056vw; top: 77.2965vh; background: rgb(255, 215, 0); animation-duration: 28.4406s; animation-delay: 4.57449s; opacity: 0.762909;"></div><div class="particle" style="width: 1.14155px; height: 1.14155px; left: 97.1511vw; top: 76.4374vh; background: rgb(255, 71, 87); animation-duration: 29.8362s; animation-delay: 10.4046s; opacity: 0.244794;"></div><div class="particle" style="width: 1.60249px; height: 1.60249px; left: 83.4328vw; top: 61.8562vh; background: rgb(255, 107, 53); animation-duration: 17.9392s; animation-delay: 9.82293s; opacity: 0.405926;"></div><div class="particle" style="width: 1.18626px; height: 1.18626px; left: 0.034526vw; top: 89.6968vh; background: rgb(255, 215, 0); animation-duration: 26.6461s; animation-delay: 10.85s; opacity: 0.575936;"></div><div class="particle" style="width: 1.7622px; height: 1.7622px; left: 48.8659vw; top: 37.8876vh; background: rgb(255, 71, 87); animation-duration: 27.7468s; animation-delay: 1.2035s; opacity: 0.793379;"></div><div class="particle" style="width: 2.27278px; height: 2.27278px; left: 18.7062vw; top: 63.328vh; background: rgb(255, 107, 53); animation-duration: 24.2126s; animation-delay: 0.37917s; opacity: 0.637188;"></div><div class="particle" style="width: 2.41098px; height: 2.41098px; left: 25.4185vw; top: 87.4863vh; background: rgb(255, 215, 0); animation-duration: 16.7064s; animation-delay: 18.7195s; opacity: 0.475145;"></div></div>
+    
+    <script>
+        // ============================================
+        // 🌶️ SPICYBOOT SYSTEM v5.0.0
+        // ============================================
+        
+        // نظام الجسيمات
+        function initParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 2 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 15 + 15;
+                const delay = Math.random() * 20;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}vw`;
+                particle.style.top = `${posY}vh`;
+                particle.style.background = i % 3 === 0 ? '#FF4757' : 
+                                           i % 3 === 1 ? '#FF6B35' : '#FFD700';
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            const onlineElement = document.getElementById('onlineCount');
+            const accuracyElement = document.getElementById('accuracyRate');
+            
+            if (onlineElement) {
+                const baseOnline = 1847;
+                const change = Math.floor(Math.random() * 7) - 3;
+                const newOnline = Math.max(1800, baseOnline + change);
+                onlineElement.textContent = newOnline.toLocaleString();
+            }
+            
+            if (accuracyElement) {
+                const baseAccuracy = 94.7;
+                const change = (Math.random() * 0.4) - 0.2;
+                const newAccuracy = Math.min(99.9, Math.max(90, baseAccuracy + change));
+                accuracyElement.textContent = newAccuracy.toFixed(1) + '%';
+            }
+        }
+        
+        // نظام تحميل الزر
+        function setButtonLoading(isLoading) {
+            const btn = document.getElementById('loginBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('btnSpinner');
+            
+            if (isLoading) {
+                btn.disabled = true;
+                btn.style.opacity = '0.8';
+                btnText.style.display = 'none';
+                spinner.style.display = 'inline-block';
+            } else {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btnText.style.display = 'inline';
+                spinner.style.display = 'none';
+            }
+        }
+        
+        // نظام التحقق
+        function validateInputs() {
+            const userId = document.getElementById('userId').value.trim();
+            const activationCode = document.getElementById('activationCode').value.trim();
+            let errors = [];
+            
+            if (!userId) {
+                errors.push('يرجى إدخال معرف الحساب');
+                document.getElementById('userId').style.borderColor = '#FF4757';
+            } else if (userId.length < 3) {
+                errors.push('المعرف يجب أن يكون 3 أحرف على الأقل');
+                document.getElementById('userId').style.borderColor = '#FF4757';
+            }
+            
+            if (!activationCode) {
+                errors.push('يرجى إدخال كود التفعيل');
+                document.getElementById('activationCode').style.borderColor = '#FF4757';
+            } else if (activationCode.length < 4) {
+                errors.push('كود التفعيل يجب أن يكون 4 أحرف على الأقل');
+                document.getElementById('activationCode').style.borderColor = '#FF4757';
+            }
+            
+            return {
+                valid: errors.length === 0,
+                errors: errors,
+                userId: userId,
+                activationCode: activationCode
+            };
+        }
+        
+        // محاكاة التحقق من الخادم
+        async function simulateServerVerification(userId, code) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    // محاكاة أكواد صحيحة للاختبار
+                    const validCodes = [
+                        'SPICY2024', 'BOOT1234', 'TELEGRAM5678',
+                        'TESTCODE', 'DEMO123', 'ACCESS999'
+                    ];
+                    
+                    const isValid = validCodes.includes(code.toUpperCase()) || 
+                                   code.length >= 6;
+                    
+                    resolve({
+                        success: isValid,
+                        message: isValid ? 
+                            `مرحباً ${userId}! تم التحقق بنجاح 🎉` : 
+                            'كود التفعيل غير صحيح ❌',
+                        sessionId: isValid ? 
+                            'SPICY_' + CryptoJS.SHA256(userId + Date.now()).toString().substr(0, 16) : 
+                            null,
+                        timestamp: new Date().toISOString()
+                    });
+                }, 2000);
+            });
+        }
+        
+        // عرض الرسائل
+        function showAlert(type, title, message) {
+            const iconColors = {
+                success: '#10B981',
+                error: '#FF4757',
+                warning: '#F59E0B',
+                info: '#3B82F6'
+            };
+            
+            Swal.fire({
+                icon: type,
+                title: title,
+                text: message,
+                background: '#1A1A2E',
+                color: '#fff',
+                confirmButtonColor: iconColors[type] || '#FF4757',
+                confirmButtonText: 'حسناً',
+                customClass: {
+                    popup: 'swal-popup'
+                }
+            });
+        }
+        
+        // عرض فيديو الشرح
+        function showTutorial() {
+            Swal.fire({
+                title: '🎬 فيديو شرح النظام',
+                html: `
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #FF4757, #FF6B35); 
+                             border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                            <i class="fas fa-play-circle" style="font-size: 60px; color: white;"></i>
+                        </div>
+                        <p style="color: #FFE8E8; margin-bottom: 20px;">
+                            شاهد الفيديو التوضيحي لاستخدام نظام SPICYBOOT
+                        </p>
+                        <a href="https://www.instagram.com/dinaro_off_dz/" 
+                           target="_blank"
+                           style="display: inline-block; padding: 10px 20px; 
+                                  background: linear-gradient(135deg, #FF4757, #FF6B35); 
+                                  color: white; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                            <i class="fab fa-instagram"></i> مشاهدة الفيديو
+                        </a>
+                    </div>
+                `,
+                background: '#1A1A2E',
+                color: '#fff',
+                showConfirmButton: false,
+                showCloseButton: true
+            });
+        }
+        
+        // الدخول الرئيسي
+        async function spicyLogin() {
+            // التحقق من المدخلات
+            const validation = validateInputs();
+            
+            if (!validation.valid) {
+                showAlert('error', 'خطأ في المدخلات', validation.errors.join('\n'));
+                return;
+            }
+            
+            // بدء التحميل
+            setButtonLoading(true);
+            
+            try {
+                // محاكاة التحقق من الخادم
+                const result = await simulateServerVerification(
+                    validation.userId, 
+                    validation.activationCode
+                );
+                
+                if (result.success) {
+                    // نجاح الدخول
+                    showAlert('success', '🎉 تم الدخول بنجاح', result.message);
+                    
+                    // حفظ الجلسة
+                    localStorage.setItem('spicy_session', JSON.stringify({
+                        userId: validation.userId,
+                        sessionId: result.sessionId,
+                        loginTime: result.timestamp
+                    }));
+                    
+                    // إعادة التوجيه بعد 2 ثانية
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                    
+                } else {
+                    // فشل الدخول
+                    showAlert('error', '❌ فشل الدخول', result.message);
+                    setButtonLoading(false);
+                }
+                
+            } catch (error) {
+                // خطأ في الاتصال
+                console.error('Login error:', error);
+                showAlert('error', 'خطأ في الاتصال', 'تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى.');
+                setButtonLoading(false);
+            }
+        }
+        
+        // تفعيل إرسال النموذج بـ Enter
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            spicyLogin();
+        });
+        
+        // إعادة تعيين لون الحدود عند الكتابة
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', function() {
+                this.style.borderColor = 'rgba(255, 71, 87, 0.3)';
+            });
+        });
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🌶️ SPICYBOOT System Initialized');
+            
+            // تهيئة الأنظمة
+            initParticles();
+            updateStats();
+            
+            // تحديث الإحصائيات كل 5 ثواني
+            setInterval(updateStats, 5000);
+            
+            // التحقق من جلسة سابقة
+            const savedSession = localStorage.getItem('spicy_session');
+            if (savedSession) {
+                try {
+                    const session = JSON.parse(savedSession);
+                    document.getElementById('userId').value = session.userId;
+                    showAlert('info', 'جلسة سابقة', `مرحباً بعودتك ${session.userId}!`);
+                } catch (e) {
+                    console.log('No valid session found');
+                }
+            }
+        });
+        
+        // تصدير للاستخدام الخارجي
+        window.SpicyBoot = {
+            login: spicyLogin,
+            showTutorial: showTutorial,
+            version: '5.0.0'
+        };
+    </script>
+
+</body></html>
